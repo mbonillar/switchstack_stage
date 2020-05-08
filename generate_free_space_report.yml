@@ -1,0 +1,17 @@
+---
+- name: Stage Switch Stack
+  hosts: stacks
+  gather_facts: false
+
+  tasks:
+  - name: Include Image variables
+    include_vars:
+      file: vars/os_image.yml
+    delegate_to: localhost
+
+  - name: Including Free Space Report Task
+    include: tasks/ios_free_space_report.yml
+    vars:
+      os_name: "{{ images.os }}"
+      os_path: "{{ images_path }}"
+    loop

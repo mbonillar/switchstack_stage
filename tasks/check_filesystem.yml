@@ -1,0 +1,23 @@
+---
+- name: Gather BootFlash Information
+  nxos_facts:
+    gather_subset:
+      - "!config" 
+
+- name: Inspect Facts
+  debug:
+    msg: "{{ ansible_net_memfree_mb }}"
+
+- name: Total Memory
+  debug:
+    msg: "{{ ansible_net_memtotal_mb }}"
+
+- name: Files in the Nexus
+  nxos_command:
+    commands: "dir"
+  register: filesystem_info
+
+- name: List BootFlash files
+  debug:
+    msg: "{{ filesystem_info.stdout_lines }}"
+

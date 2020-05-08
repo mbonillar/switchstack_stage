@@ -1,0 +1,6 @@
+---
+- name: "Configure FTP Credentials {{ inventory_hostname }}"
+  ios_config:
+    lines:
+      - ip ftp username {{ ftp_user }}
+      - ip ftp password {{ ftp_pass }}

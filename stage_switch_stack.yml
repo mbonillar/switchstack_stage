@@ -1,0 +1,37 @@
+---
+- name: Stage Switch Stack
+  hosts: stacks
+  gather_facts: false
+  serial: 2
+
+  tasks:
+  - name: Importing variables, OS and MD5 information
+    include_vars:
+      file: vars/os_image.yml
+    delegate_to: localhost
+
+  - name: Retreive flash root directory name from each switch in the stack
+    include: tasks/flash_info_switch_stack.yml
+
+  - name: "Configure FTP Username And Pass on {{ ansible_host }}"
+    include: tasks/ios_configure_ftp.yml
+
+  - name: "Upload Image to switch {{ ansible_host }}"
+    include: tasks/os_upload.yml
+    vars:
+      flash_name: "{{ item }}"
+      os_name: "{{ images.os }}"
+      insecureftp: "{{ insecureftp_ip }}"
+    with_items:
+      "{{ flash_list }}"
+
+  - name: Verify MD5 agains each flash drive in switch stack
+    include: tasks/ios_md5_check.yml
+    vars:
+      flash_name: "{{ item }}"
+      os_name: "{{ images.os }}"
+      md5_hash: "{{ images.os_md5 }}"
+    with_items:
+      - "{{ flash_list }}"
+    ignore_errors: True
+

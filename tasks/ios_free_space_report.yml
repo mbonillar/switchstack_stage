@@ -1,0 +1,33 @@
+---
+- name: Create empty list that will contain images
+  set_fact:
+    images_to_stage: []
+  delegate_to: localhost
+
+- name: Save image(s) to a list
+  set_fact:
+    images_to_stage: "{{ images_to_stage + [ os_path + os_name ] }}"
+  delegate_to: localhost
+
+- name: Calculate total size of images to be uploaded to device
+  set_fact:
+    images_total_size: "{{ images_to_stage | image_size }}"
+  delegate_to: localhost
+
+- name: "Retrieve available memory from {{ inventory_hostname }}"
+  ios_command:
+    commands: 'dir'
+  register: filesystem_info
+
+- name: Extract Available Space
+  set_fact:
+    free_bootflash_space: "{{ filesystem_info.stdout_lines | flatten | bootflash_free_space }}"
+
+- name: Verify Image(s) can be Uploaded to Device
+  set_fact:
+    upgrade_capable: "{{ free_bootflash_space | check_capacity(images_total_size) }}"
+
+- name: Create Report
+  set_fact:
+    report:  "{{ ansible_host | upgrade_report(playbook_dir, upgrade_capable, images_total_size, free_bootflash_space) }}"
+
