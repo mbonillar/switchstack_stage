@@ -1,5 +1,5 @@
 ---
-- name: "Configure FTP Credentials {{ inventory_hostname }}"
+- name: "Remove FTP configuration from {{ inventory_hostname }}"
   ios_config:
     lines:
       - no ip ftp username
