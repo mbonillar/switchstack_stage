@@ -25,6 +25,9 @@
       insecureftp: "{{ insecureftp_ip }}"
     with_items:
       "{{ flash_list }}"
+  
+  - name: "Remove FTP Username And Pass from {{ ansible_host }}"
+    include: tasks/remove_ftp_config.yml
 
   - name: Verify MD5 agains each flash drive in switch stack
     include: tasks/ios_md5_check.yml
