@@ -1,5 +1,5 @@
 ---
-- name: Stage Switch Stack
+- name: Stage Switch and Switch Stack
   hosts: stacks
   gather_facts: false
   serial: 2
