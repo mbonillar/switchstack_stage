@@ -9,6 +9,7 @@
     include_vars:
       file: vars/os_image.yml
     delegate_to: localhost
+    run_once: true
 
   - name: Retreive flash root directory name from each switch in the stack
     include: tasks/flash_info_switch_stack.yml
