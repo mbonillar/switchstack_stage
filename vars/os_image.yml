@@ -1,6 +1,6 @@
 ---
 images:
-  - os: cat9k_lite_iosxe.16.09.05.SPA.bin
+    os: cat9k_lite_iosxe.16.09.05.SPA.bin
     os_md5: a35656cebfa2c878e17b638ec589750a
 
 images_path:  '/home/insecureftp/'
