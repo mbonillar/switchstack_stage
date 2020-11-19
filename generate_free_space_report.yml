@@ -12,6 +12,5 @@
   - name: Including Free Space Report Task
     include: tasks/ios_free_space_report.yml
     vars:
-      os_name: "{{ item.os }}"
+      os_name: "{{ images.os }}"
       os_path: "{{ images_path }}"
-    loop: "{{images}}"
