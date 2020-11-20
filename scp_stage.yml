@@ -1,8 +1,8 @@
 ---
-- name: Stage Nexus OS devices
-  hosts: nxos
+- name: Stage IO-XE switches
+  hosts: stacks
   gather_facts: false
-  serial: 2
+  serial: 4
   tags:
   - always
 
@@ -15,16 +15,8 @@
     tags: 
     - always
 
-  - name: Verify if SCP Feature is enabled
-    include: tasks/get_features.yml
-
-  - name: Print Current State of SCP Server
-    debug:
-      msg: "scp-feature is {{ scpServer }} on this Switch"
-
   - name: Configure scp-server
-    include: tasks/configure_scp-server.yml
-    when: scpServer == 'disabled'
+    include: tasks/configure_scp_server.yml
 
   - name: SCP file from BMN to Nexus Switch
     include: tasks/scp_upload.yml
