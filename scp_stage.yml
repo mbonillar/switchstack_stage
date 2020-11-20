@@ -1,0 +1,47 @@
+---
+- name: Stage Nexus OS devices
+  hosts: nxos
+  gather_facts: false
+  serial: 2
+  tags:
+  - always
+
+  tasks:
+  - name: Importing variables, OS and MD5 information
+    include_vars:
+      file: vars/os_image.yml
+    delegate_to: localhost
+    run_once: true
+    tags: 
+    - always
+
+  - name: Verify if SCP Feature is enabled
+    include: tasks/get_features.yml
+
+  - name: Print Current State of SCP Server
+    debug:
+      msg: "scp-feature is {{ scpServer }} on this Switch"
+
+  - name: Configure scp-server
+    include: tasks/configure_scp-server.yml
+    when: scpServer == 'disabled'
+
+  - name: SCP file from BMN to Nexus Switch
+    include: tasks/scp_upload.yml
+    vars:
+      os_name: "{{item.os}}"
+    loop: "{{images}}"
+
+  - name: Remove scp-server configuration
+    include: tasks/remove_scp_config.yml
+    when: scpServer == 'disabled'
+
+  - name: Verify MD5 to uploaded image
+    include: tasks/verify_nxos_md5.yml
+    vars:
+      os_name: "{{ item.os | trim }}"
+      os_md5: "{{ item.os_md5 | trim }}"
+    ignore_errors: True
+    loop: "{{ images }}"
+    tags:
+    - md5
