@@ -18,10 +18,10 @@
   - name: Retreive flash root directory name from each switch in the stack
     include: tasks/flash_info_switch_stack.yml
   
-  - name: "Configure FTP Username And Pass on {{ ansible_host }}"
+  - name: "Configure FTP Username And Pass on {{ inventory_hostname }}"
     include: tasks/ios_configure_ftp.yml
 
-  - name: "Upload Image to switch {{ ansible_host }}"
+  - name: "Upload Image to switch {{ inventory_hostname }}"
     include: tasks/os_upload.yml
     vars:
       flash_name: "{{ item }}"
@@ -29,7 +29,7 @@
       insecureftp: "{{ insecureftp_ip }}"
     loop: "{{ stack_list }}"
   
-  - name: "Remove FTP Username And Pass from {{ ansible_host }}"
+  - name: "Remove FTP Username And Pass from {{ inventory_hostname }}"
     include: tasks/remove_ftp_config.yml
     tags:
       - remove_config
