@@ -15,18 +15,20 @@
     tags: 
     - always
 
+  - name: Retreive flash root directory name from each switch in the stack
+    include: tasks/flash_info_switch_stack.yml
+
   - name: Configure scp-server
     include: tasks/configure_scp_server.yml
 
   - name: SCP file from BMN to Nexus Switch
     include: tasks/scp_upload.yml
-    vars:
-      os_name: "{{item.os}}"
-    loop: "{{images}}"
 
+  - name: Verify MD5 on uploaded image
+    include: tasks/ios_md5_check.yml
+    
   - name: Remove scp-server configuration
-    include: tasks/remove_scp_config.yml
-    when: scpServer == 'disabled'
+    include: tasks/remove_scp_server.yml
 
   - name: Verify MD5 to uploaded image
     include: tasks/verify_nxos_md5.yml

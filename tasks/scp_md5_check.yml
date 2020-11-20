@@ -1,0 +1,17 @@
+---
+- name: "Verify OS md5 after upload to {{flash_name}}"
+  ios_command:
+    commands:
+      - "verify /md5 {{ stack_list[0] }}/{{ images.os}} {{ images.os_md5 }}"
+  register: os_md5sum
+  ignore_errors: True
+
+- name: Filter Previous command Output
+  set_fact:
+    os_hash: "{{ os_md5sum.stdout_lines[0][1] }}"
+  ignore_errors: True
+  
+- name: Print Hash verifications results
+  debug:
+    msg: "{{ os_hash }}"
+  ignore_errors: True

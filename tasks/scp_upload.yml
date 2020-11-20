@@ -1,5 +1,5 @@
 ---
 - name: "Copy OS {{images.os}} image from {{images_path}}"
-  command: "sshpass -p {{ansible_password}} scp {{images_path}}{{os_name}} {{ansible_user}}@{{inventory_hostname}}:/{{images.os}}"
+  command: "sshpass -p {{ansible_password}} scp {{images_path}}{{images.os}} {{ansible_user}}@{{inventory_hostname}}:/{{images.os}}"
   register: scp_output
 ...
