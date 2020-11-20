@@ -9,6 +9,9 @@
       file: vars/os_image.yml
     delegate_to: localhost
 
+  - name: Retreive flash root directory name from switch or switch stack
+    include: tasks/flash_info_switch_stack.yml
+
   - name: Including Free Space Report Task
     include: tasks/ios_free_space_report.yml
     vars:

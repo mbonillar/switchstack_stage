@@ -1,22 +1,8 @@
 ---
-- name: Create empty list that will contain images
-  set_fact:
-    images_to_stage: []
-  delegate_to: localhost
-
-- name: Save image(s) to a list
-  set_fact:
-    images_to_stage: "{{ images_to_stage + [ os_path + os_name ] }}"
-  delegate_to: localhost
-
-- name: Calculate total size of images to be uploaded to device
-  set_fact:
-    images_total_size: "{{ images_to_stage | image_size }}"
-  delegate_to: localhost
-
 - name: "Retrieve available memory from {{ inventory_hostname }}"
   ios_command:
-    commands: 'dir'
+    commands: "dir {{ item }} | i bytes free"
+  loop: "{{ stack_list }}"
   register: filesystem_info
 
 - name: Extract Available Space
