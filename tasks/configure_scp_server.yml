@@ -1,5 +1,5 @@
 ---
 - name: configure scp-server
   ios_config:
-    lines: ip scp server enable
+    lines: 'ip scp server enable'
 ...
