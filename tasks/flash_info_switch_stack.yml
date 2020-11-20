@@ -4,16 +4,12 @@
   ios_command:
     commands:
       - "dir all-filesystem | i flash(:|-)"
-  tags:
-  - md5
 
-- name: Extract Flash Root Name
+- name: Set Flash list 
   set_fact:
-    flash_name: "{{ flash_list.stdout | regex_replace('Directory of flash', 'flash') }}"
-  tags:
-  - md5
-
-- name: Print Flash Name
-  debug:
-    msg: "{{ flash_name }}"
-
+    stack_list: []
+  
+- name: Set Flash name
+  set_fact:
+    stack_list: "{{ stack_list + [ item | regex_replace('Directory of flash', 'flash')] }}"
+  loop: "{{ flash_list.stdout_lines | flatten }}"
