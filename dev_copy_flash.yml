@@ -39,7 +39,7 @@
           flash_master: "{{ stack_list[0] }}"
           flash_slave: "{{ item }}"
         loop: "{{ stack_list[1:] }}"
-      
+
       - name: "Verify MD5 Image on all Stack Members"
         include: tasks/ios_md5_check.yml
         vars:

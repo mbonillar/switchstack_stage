@@ -1,5 +1,5 @@
 ---
 - name: "On: {{ inventory_hostname }} SCP: {{ images.os }} from {{ images_path }}"
-  command: "sshpass -p {{ ansible_password }} scp {{ images_path }}{{ images.os }} {{ ansible_user }}@{{ inventory_hostname }}:/{{ images.os }}"
+  command: "sshpass -p {{ ansible_password }} scp -c aes128-ctr {{ images_path }}{{ images.os }} {{ ansible_user }}@{{ inventory_hostname }}:/{{ images.os }}"
   register: scp_output
 ...

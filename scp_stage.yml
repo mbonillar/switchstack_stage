@@ -18,18 +18,18 @@
   - name: Retreive flash root directory name from each switch in the stack
     include: tasks/flash_info_switch_stack.yml
 
- - name: Verifying If This Switch Is a Stack
+  - name: Verifying If This Switch Is a Stack
     set_fact:
       switch_members: "{{ stack_list|length }}"
 
   - name: Configure scp-server
     include: tasks/configure_scp_server.yml
 
-  - name: SCP file from BMN to Nexus Switch
+  - name: "SCP file from BMN to {{ inventory_hostname }}"
     include: tasks/scp_upload.yml
 
   - name: Remove scp-server configuration
-    include: tasks/remove_scp_server.yml
+    include: tasks/disable_scp_server.yml
 
   - name: Verify MD5 on uploaded image
     include: tasks/ios_md5_check.yml
@@ -44,7 +44,7 @@
           flash_master: "{{ stack_list[0] }}"
           flash_slave: "{{ item }}"
         loop: "{{ stack_list[1:] }}"
-      
+
       - name: "Verify MD5 Image on all Stack Members"
         include: tasks/ios_md5_check.yml
         vars:
