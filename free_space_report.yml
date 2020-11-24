@@ -15,6 +15,31 @@
   - name: Retreive flash root directory name from switch or switch stack
     include: tasks/flash_info_switch_stack.yml
 
+  - name: Verifying If This Switch Is a Stack
+    set_fact:
+      switch_members: "{{ stack_list|length }}"
+
+  - name: If Stack has multiple switches
+    block:
+      - name: "Verify Switch Stack Members"
+        include: tasks/ios_free_space_report.yml
+        vars:
+          os_name: "{{ images.os }}"
+          os_path: "{{ images_path }}"
+        loop: "{{ stack_list[:] }}"
+    when: switch_members | int > 1
+    ignore_errors: true
+  
+  - name: If this is a single switch
+    block:
+      include: tasks/ios_free_space_report.yml
+      vars:
+        os_name: "{{ images.os }}"
+        os_path: "{{ images_path }}"
+      when: switch_members | int == 1
+    ignore_errors: true
+...
+
   - name: Including Free Space Report Task
     include: tasks/ios_free_space_report.yml
     vars:
