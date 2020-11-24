@@ -18,13 +18,19 @@
     set_fact:
       switch_members: "{{ stack_list|length }}"
 
+  - name: "Upload Image to switch {{ inventory_hostname }}"
+    include: tasks/os_upload.yml
+    vars:
+      flash_name: "{{ stack_list[0] }}"
+      os_name: "{{ images.os }}"
+      insecureftp: "{{ insecureftp_ip }}"
+
   - name: Copying image to other switches in the stack
     block:
-      - name: "Print It's a stack"
+      - name: "Initiating task to copy image to other stack members"
         include: tasks/copy_flash_image.yml
         vars:
           flash_master: "{{ stack_list[0] }}"
           flash_slave: "{{ item }}"
         loop: "{{ stack_list[1:] }}"
     when: switch_members | int > 1
-

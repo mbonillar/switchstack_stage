@@ -34,7 +34,7 @@
     tags:
       - remove_config
 
-  - name: Verify MD5 agains each flash drive in switch stack
+  - name: Verify MD5 against each flash drive in switch stack
     include: tasks/ios_md5_check.yml
     vars:
       flash_name: "{{ item }}"

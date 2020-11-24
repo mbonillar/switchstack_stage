@@ -1,4 +1,7 @@
 ---
-- name: "Copy image from {{ flash_master }} to {{ flash_slave }}"
+- name: "On {{ ansible_hostname }} copy image from {{ flash_master }} to {{ flash_slave }}"
   ios_command:
-    command: "copy {{flash_master}}images.os {{flash_slave}}images.os"
+    commands: 
+      - command: "copy {{ flash_master }}{{ images.os }} {{ flash_slave }}{{ images.os }}"
+        prompt: 'Destination filename \[{{ images.os }}\]?'
+        answer: "\r"
