@@ -20,4 +20,4 @@
   
   - name: Print single flash name
     debug:
-      msg: "{{ stacklist[0] }}"
+      msg: "{{ stack_list[1:] }}"

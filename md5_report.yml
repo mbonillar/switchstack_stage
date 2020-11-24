@@ -1,0 +1,24 @@
+---
+- name: Stage Switch and Switch Stack
+  hosts: stacks
+  gather_facts: false
+  serial: 4
+
+  tasks:
+  - name: Importing variables, OS and MD5 information
+    include_vars:
+      file: vars/os_image.yml
+    delegate_to: localhost
+    run_once: true
+
+  - name: Retreive flash root directory name from each switch in the stack
+    include: tasks/flash_info_switch_stack.yml
+
+  - name: Verify MD5 agains each flash drive in switch stack
+    include: tasks/ios_md5_check.yml
+    vars:
+      flash_name: "{{ item }}"
+      os_name: "{{ images.os }}"
+      md5_hash: "{{ images.os_md5 }}"
+    loop: "{{ stack_list }}"
+    ignore_errors: True
