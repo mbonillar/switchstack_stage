@@ -1,0 +1,30 @@
+---
+- name: copy flash image
+  hosts: stacks
+  gather_facts: false
+  serial: 2
+
+  tasks:
+  - name: Importing variables, OS and MD5 information
+    include_vars:
+      file: vars/os_image.yml
+    delegate_to: localhost
+    run_once: true
+
+  - name: Retreive flash root directory name from each switch in the stack
+    include: tasks/flash_info_switch_stack.yml
+
+  - name: Verifying If This Switch Is a Stack
+    set_fact:
+      switch_members: "{{ stack_list|length }}"
+
+  - name: Copying image to other switches in the stack
+    block:
+      - name: "Print It's a stack"
+        include: tasks/copy_flash_image.yml
+        vars:
+          flash_master: "{{ stack_list[0] }}"
+          flash_slave: "{{ item }}"
+        loop: "{{ stack_list[1:] }}"
+    when: switch_members | int > 1
+

@@ -1,0 +1,4 @@
+---
+- name: "Copy image from {{ flash_master }} to {{ flash_slave }}"
+  ios_command:
+    command: "copy {{flash_master}}images.os {{flash_slave}}images.os"
