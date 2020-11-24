@@ -1,8 +1,8 @@
 ---
-- name: "Verify OS md5 after upload to {{flash_name}}"
+- name: "On {{ ansible_hostanem }} verify MD5 in: {{ flash_name }}"
   ios_command:
     commands:
-      - "verify /md5 {{flash_name}}/{{ os_name }} {{ md5_hash }}"
+      - "verify /md5 {{flash_name}}{{ images.os }} {{ images.os_md5 }}"
   register: os_md5sum
   ignore_errors: True
 
@@ -10,9 +10,8 @@
   set_fact:
     os_hash: "{{ os_md5sum.stdout_lines[0][1] }}"
   ignore_errors: True
-  
+
 - name: Print Hash verifications results
   debug:
     msg: "{{ os_hash }}"
   ignore_errors: True
-
