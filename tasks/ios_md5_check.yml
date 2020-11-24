@@ -1,5 +1,5 @@
 ---
-- name: "On {{ ansible_hostanem }} verify MD5 in: {{ flash_name }}"
+- name: "On {{ inventory_hostname }} verify MD5 in: {{ flash_name }}"
   ios_command:
     commands:
       - "verify /md5 {{flash_name}}{{ images.os }} {{ images.os_md5 }}"

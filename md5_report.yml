@@ -5,6 +5,11 @@
   serial: 4
 
   tasks:
+  - name: Disabling SSH timeout
+    shell: unset TMOUT
+    delegate_to: localhost
+    run_once: true
+
   - name: Importing variables, OS and MD5 information
     include_vars:
       file: vars/os_image.yml
@@ -14,11 +19,26 @@
   - name: Retreive flash root directory name from each switch in the stack
     include: tasks/flash_info_switch_stack.yml
 
-  - name: Verify MD5 agains each flash drive in switch stack
-    include: tasks/ios_md5_check.yml
-    vars:
-      flash_name: "{{ item }}"
-      os_name: "{{ images.os }}"
-      md5_hash: "{{ images.os_md5 }}"
-    loop: "{{ stack_list }}"
-    ignore_errors: True
+  - name: Verifying If This Switch Is a Stack
+    set_fact:
+      switch_members: "{{ stack_list|length }}"
+  
+  - name: If Stack has multiple switches run a loop
+    block:
+      - name: "Verify MD5 Image on all Stack Members"
+        include: tasks/ios_md5_check.yml
+        vars:
+          flash_name: "{{ item }}"
+        loop: "{{ stack_list[:] }}"
+    when: switch_members | int > 1
+    ignore_errors: true
+  
+  - name: If this is a single switch
+    block:
+      - name: "Verify MD5 on Switch"
+        include: tasks/ios_md5_check.yml
+        vars:
+          flash_name: "{{ stack_list[0] }}"
+    when: switch_members | int == 1
+    ignore_errors: true
+...
