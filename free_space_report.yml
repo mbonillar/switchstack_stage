@@ -24,24 +24,20 @@
       - name: "Verify Switch Stack Members"
         include: tasks/ios_free_space_report.yml
         vars:
+          flash_name: "{{ item }}"
           os_name: "{{ images.os }}"
           os_path: "{{ images_path }}"
         loop: "{{ stack_list[:] }}"
     when: switch_members | int > 1
     ignore_errors: true
-  
+
   - name: If this is a single switch
     block:
-      include: tasks/ios_free_space_report.yml
-      vars:
-        os_name: "{{ images.os }}"
-        os_path: "{{ images_path }}"
-      when: switch_members | int == 1
+      - name: "Verify Single Switch Flash"
+        include: tasks/ios_free_space_report.yml
+        vars:
+          flash_name: "{{ stack_list[0] }}"
+          os_name: "{{ images.os }}"
+          os_path: "{{ images_path }}"
+    when: switch_members | int == 1
     ignore_errors: true
-...
-
-  - name: Including Free Space Report Task
-    include: tasks/ios_free_space_report.yml
-    vars:
-      os_name: "{{ images.os }}"
-      os_path: "{{ images_path }}"

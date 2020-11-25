@@ -1,8 +1,7 @@
 ---
 - name: "Retrieve available memory from {{ inventory_hostname }}"
   ios_command:
-    commands: "dir {{ item }} | i bytes free"
-  loop: "{{ stack_list }}"
+    commands: "dir {{ flash_name }} | i bytes free"
   register: filesystem_info
 
 - name: Extract Available Space
@@ -16,4 +15,4 @@
 - name: Create Report
   set_fact:
     report:  "{{ ansible_host | upgrade_report(playbook_dir, upgrade_capable, images_total_size, free_bootflash_space) }}"
-
+...

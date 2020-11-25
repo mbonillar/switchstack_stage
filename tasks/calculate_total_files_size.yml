@@ -6,7 +6,7 @@
 
 - name: Save image(s) to a list
   set_fact:
-    images_to_stage: "{{ images_to_stage + [ os_path + os_name ] }}"
+    images_to_stage: "{{ images_to_stage + [ images_path + images.os ] }}"
   delegate_to: localhost
 
 - name: Calculate total size of images to be uploaded to device
