@@ -2,6 +2,8 @@
 from collections import defaultdict
 import re
 from pathlib import Path
+from datetime import date
+
 
 class FilterModule(object):
 
@@ -12,7 +14,7 @@ class FilterModule(object):
             'bootflash_free_space': FilterModule.bootflash_free_space,
             'check_capacity': FilterModule.check_capacity,
             'upgrade_report': FilterModule.upgrade_report,
-    }
+        }
 
     @staticmethod
     def image_size(image_list):
@@ -46,12 +48,14 @@ class FilterModule(object):
             return False
 
     @staticmethod
-    def upgrade_report(ansible_host, playbook_dir, upgrade_capable, images_total_size, free_bootflash_space):
+    def upgrade_report(ansible_host, playbook_dir, upgrade_capable,
+                       images_total_size, free_bootflash_space, flash_name):
         filename = playbook_dir + '/pre_stage_report.csv'
         if upgrade_capable:
             upgrade_capable = "YES"
         else:
             upgrade_capable = "NO"
         with open(filename, 'a') as fh:
-            fh.write(f"{ansible_host}, {upgrade_capable},{int(images_total_size)/ 2**20:.2f} Meg,{int(free_bootflash_space) / 2**20:.2f} Meg\n") 
-
+            fh.write(f"{ansible_host}, {flash_name}, {upgrade_capable},"
+                     f"{int(images_total_size)/ 2**20:.2f} Meg,"
+                     f"{int(free_bootflash_space) / 2**20:.2f} Meg\n")

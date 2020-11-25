@@ -14,5 +14,5 @@
 
 - name: Create Report
   set_fact:
-    report:  "{{ ansible_host | upgrade_report(playbook_dir, upgrade_capable, images_total_size, free_bootflash_space) }}"
+    report:  "{{ ansible_host | upgrade_report(playbook_dir, upgrade_capable, images_total_size, free_bootflash_space, flash_name) }}"
 ...

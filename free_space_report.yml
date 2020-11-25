@@ -9,6 +9,11 @@
       file: vars/os_image.yml
     delegate_to: localhost
 
+  - name: Removing Old Free Space report
+    file:
+      state: absent
+      path: "{{ playbook_dir }}/pre_stage_report.csv"
+
   - name: Total Image(s) size
     include: tasks/calculate_total_files_size.yml
 
