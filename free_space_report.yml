@@ -1,5 +1,5 @@
 ---
-- name: Stage Switch Stack
+- name: Free Space Report Playbook
   hosts: stacks
   gather_facts: false
 
