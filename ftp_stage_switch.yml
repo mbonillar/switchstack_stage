@@ -7,6 +7,11 @@
     - always
 
   tasks:
+  - name: Disabling SSH timeout
+    shell: unset TMOUT
+    delegate_to: localhost
+    run_once: true
+
   - name: Importing variables, OS and MD5 information
     include_vars:
       file: vars/os_image.yml
