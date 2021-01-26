@@ -1,0 +1,14 @@
+---
+- name: "On {{ inventory_hostname }} copy image from {{ flash_master }} to {{ flash_slave }}"
+  ios_command:
+    commands: 
+      - command: "copy {{ flash_master }}{{ images.os }} {{ flash_slave }}{{ images.os }}"
+        prompt: 'Destination filename \[{{ images.os }}\]?'
+        answer: "\r"
+  ignore_errors: True
+
+- name: "Verify MD5 Image on all Stack Members"
+  include: tasks/ios_md5_check.yml
+  vars:
+    flash_name: "{{ flash_slave }}"
+  ignore_errors: True
