@@ -61,6 +61,6 @@
         include: tasks/ios_md5_check.yml
         vars:
           flash_name: "{{ item }}"
-        loop: " {{ stack_list[1:] }}"
+        loop: "{{ stack_list[1:], wantlist=True }}"
         ignore_errors: True
     when: switch_members | int > 1
