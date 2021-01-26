@@ -7,7 +7,7 @@
         answer: "\r"
   ignore_errors: True
 
-- name: "Verify MD5 Image on all Stack Members"
+- name: "Verify MD5 Hash on -> {{ flash_slave }}"
   include: tasks/ios_md5_check.yml
   vars:
     flash_name: "{{ flash_slave }}"

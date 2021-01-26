@@ -6,7 +6,7 @@
   register: os_md5sum
   ignore_errors: True
 
-- name: Filter Previous command Output
+- name: Save Verify MD5 Output
   set_fact:
     os_hash: "{{ os_md5sum.stdout_lines[0][1] }}"
   ignore_errors: True
