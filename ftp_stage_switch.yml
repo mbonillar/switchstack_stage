@@ -24,7 +24,7 @@
     include: tasks/flash_info_switch_stack.yml
   
   - name: Verifying If This Switch Is a Stack
-    set_fact::q
+    set_fact:
       switch_members: "{{ stack_list|length }}"
 
   - name: "Configure FTP Username And Pass on {{ inventory_hostname }}"
