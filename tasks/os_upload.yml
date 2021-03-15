@@ -1,9 +1,0 @@
----
-- name: "Copy from insecure ftp {{ os_name }} to {{ inventory_hostname }} on {{ flash_name }}"
-  ios_command:
-    commands:
-      - command: "copy ftp://{{ insecureftp }}/{{ os_name }} {{ flash_name }}/{{ os_name }}"
-        prompt: 'Destination filename \[{{ os_name }}\]?'
-        answer: "\r"
-  ignore_errors: yes
- 
