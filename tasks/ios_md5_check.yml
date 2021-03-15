@@ -1,0 +1,17 @@
+---
+- name: "On {{ inventory_hostname }} verify MD5 in: {{ flash_name }}"
+  ios_command:
+    commands:
+      - "verify /md5 {{flash_name}}{{ images.os }} {{ images.os_md5 }}"
+  register: os_md5sum
+  ignore_errors: True
+
+- name: Save Verify MD5 Output
+  set_fact:
+    os_hash: "{{ os_md5sum.stdout_lines[0][1] }}"
+  ignore_errors: True
+
+- name: Print Hash verifications results
+  debug:
+    msg: "{{ os_hash }}"
+  ignore_errors: True
