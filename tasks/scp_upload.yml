@@ -1,5 +1,10 @@
 ---
-- name: "On: {{ inventory_hostname }} SCP: {{ images.os }} from {{ images_path }}"
-  command: "sshpass -p {{ ansible_password }} scp -c aes128-ctr {{ images_path }}{{ images.os }} {{ ansible_user }}@{{ inventory_hostname }}:/{{ images.os }}"
-  register: scp_output
+- name: "SCP: {{ images.os }} from {{ images_path }}"
+  expect:
+    command: "scp -c aes128-ctr  {{images_path}}{{ images.os }} {{ ansible_user }}@{{ inventory_hostname }}:{{ ansible_net_filesystems[0] }}/{{ images.os }}"
+    responses:
+      Are you sure you want to continue connecting \(yes/no/\[fingerprint\]\)\?: "yes"
+      (?i)Password: "{{ ansible_password }}"
+    timeout: 36000
+    echo: yes
 ...
