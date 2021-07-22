@@ -32,6 +32,8 @@
 
   - name: "SCP file from BMN to {{ inventory_hostname }}"
     include: tasks/scp_upload.yml
+    vars:
+      flash_name: "{{ stack_list[0] }}"
 
   - name: Remove scp-server configuration
     include: tasks/disable_scp_server.yml
